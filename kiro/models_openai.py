@@ -186,8 +186,20 @@ class ChatCompletionRequest(BaseModel):
         "json_schema_extra": {
             "example": {
                 "model": "claude-sonnet-4.6",
-                "messages": [{"role": "user", "content": "Introduce yourself in short"}],
-                "stream": False
+                "messages": [
+                    {"role": "system", "content": "You are a helpful assistant."},
+                    {"role": "user", "content": "Introduce yourself in short"}
+                ],
+                "stream": False,
+                "temperature": 1.0,
+                "top_p": 1.0,
+                "max_tokens": 1024,
+                "stop": None,
+                "presence_penalty": 0,
+                "frequency_penalty": 0,
+                "n": 1,
+                "tools": None,
+                "tool_choice": "auto"
             }
         }
     }

@@ -343,7 +343,16 @@ class AnthropicMessagesRequest(BaseModel):
             "example": {
                 "model": "claude-sonnet-4.6",
                 "max_tokens": 1024,
-                "messages": [{"role": "user", "content": "Introduce yourself in short"}]
+                "messages": [{"role": "user", "content": "Introduce yourself in short"}],
+                "system": "You are a helpful assistant.",
+                "stream": False,
+                "temperature": 1.0,
+                "top_p": 1.0,
+                "top_k": None,
+                "stop_sequences": None,
+                "tools": None,
+                "tool_choice": None,
+                "metadata": None
             }
         }
     }
