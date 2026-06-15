@@ -185,7 +185,7 @@ class ChatCompletionRequest(BaseModel):
         "extra": "allow",
         "json_schema_extra": {
             "example": {
-                "model": "claude-sonnet-4.5",
+                "model": "claude-sonnet-4.6",
                 "messages": [{"role": "user", "content": "Introduce yourself in short"}],
                 "stream": False
             }

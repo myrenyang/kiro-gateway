@@ -299,7 +299,7 @@ class AnthropicMessagesRequest(BaseModel):
     Request to Anthropic Messages API (/v1/messages).
 
     Attributes:
-        model: Model ID (e.g., "claude-sonnet-4-5")
+        model: Model ID (e.g., "claude-sonnet-4.6")
         messages: List of conversation messages
         max_tokens: Maximum tokens in response (required)
         system: System prompt (optional, string or list of content blocks for caching)
@@ -341,7 +341,7 @@ class AnthropicMessagesRequest(BaseModel):
         "extra": "allow",
         "json_schema_extra": {
             "example": {
-                "model": "claude-sonnet-4.5",
+                "model": "claude-sonnet-4.6",
                 "max_tokens": 1024,
                 "messages": [{"role": "user", "content": "Introduce yourself in short"}]
             }
@@ -357,7 +357,7 @@ class AnthropicCountTokensRequest(BaseModel):
     Used to estimate token count before making actual request.
     
     Attributes:
-        model: Model ID (e.g., "claude-sonnet-4-5")
+        model: Model ID (e.g., "claude-sonnet-4.6")
         messages: List of conversation messages
         system: System prompt (optional, string or list of content blocks)
         tools: List of available tools
