@@ -181,7 +181,16 @@ class ChatCompletionRequest(BaseModel):
     seed: Optional[int] = None
     parallel_tool_calls: Optional[bool] = None
     
-    model_config = {"extra": "allow"}
+    model_config = {
+        "extra": "allow",
+        "json_schema_extra": {
+            "example": {
+                "model": "claude-sonnet-4.5",
+                "messages": [{"role": "user", "content": "Introduce yourself in short"}],
+                "stream": False
+            }
+        }
+    }
 
 
 # ==================================================================================================

@@ -337,7 +337,16 @@ class AnthropicMessagesRequest(BaseModel):
     stop_sequences: Optional[List[str]] = None
     metadata: Optional[Dict[str, Any]] = None
 
-    model_config = {"extra": "allow"}
+    model_config = {
+        "extra": "allow",
+        "json_schema_extra": {
+            "example": {
+                "model": "claude-sonnet-4.5",
+                "max_tokens": 1024,
+                "messages": [{"role": "user", "content": "Introduce yourself in short"}]
+            }
+        }
+    }
 
 
 class AnthropicCountTokensRequest(BaseModel):
