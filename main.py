@@ -52,6 +52,7 @@ import httpx
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 from loguru import logger
 
 from kiro.config import (
@@ -538,7 +539,8 @@ app = FastAPI(
     title=APP_TITLE,
     description=APP_DESCRIPTION,
     version=APP_VERSION,
-    lifespan=lifespan
+    lifespan=lifespan,
+    docs_url=None,  # Overridden below with auto-auth injection
 )
 
 
@@ -570,6 +572,29 @@ app.include_router(openai_router)
 
 # Anthropic-compatible API: /v1/messages
 app.include_router(anthropic_router)
+
+
+# --- Custom Swagger UI with auto-filled Bearer token ---
+@app.get("/docs", include_in_schema=False)
+async def custom_swagger_ui():
+    from fastapi.openapi.docs import get_swagger_ui_html
+    html = get_swagger_ui_html(openapi_url="/openapi.json", title=APP_TITLE + " - Swagger UI")
+    return HTMLResponse(html.body.decode().replace(
+        "<!-- `SwaggerUIBundle` is now available on the page -->",
+        f"""<!-- `SwaggerUIBundle` is now available on the page -->
+<script>
+const _SUIBOrig = SwaggerUIBundle;
+SwaggerUIBundle = function(cfg) {{
+  const prev = cfg.onComplete;
+  cfg.onComplete = function() {{
+    window.ui.preauthorizeApiKey("APIKeyHeader", "Bearer {PROXY_API_KEY}");
+    if (prev) prev();
+  }};
+  return (window.ui = _SUIBOrig(cfg));
+}};
+Object.assign(SwaggerUIBundle, _SUIBOrig);
+</script>"""
+    ))
 
 
 # --- Uvicorn log config ---
