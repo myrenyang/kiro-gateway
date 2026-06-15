@@ -116,7 +116,7 @@ async def verify_anthropic_api_key(
 router = APIRouter(tags=["Anthropic API"])
 
 
-@router.post("/v1/messages", dependencies=[Depends(verify_anthropic_api_key)])
+@router.post("/v1/messages", dependencies=[Depends(verify_anthropic_api_key)], summary="Messages", description="Anthropic-compatible messages API. Supports streaming, tool calling, vision, and extended thinking.")
 async def messages(
     request: Request,
     request_data: AnthropicMessagesRequest,
@@ -906,7 +906,7 @@ async def messages(
         )
 
 
-@router.post("/v1/messages/count_tokens", dependencies=[Depends(verify_anthropic_api_key)])
+@router.post("/v1/messages/count_tokens", dependencies=[Depends(verify_anthropic_api_key)], summary="Count Tokens", description="Estimates token count for a given Anthropic messages request without generating a response.")
 async def count_tokens_endpoint(
     request: Request,
     request_data: AnthropicCountTokensRequest,

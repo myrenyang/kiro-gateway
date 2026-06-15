@@ -90,7 +90,7 @@ async def verify_api_key(auth_header: str = Security(api_key_header)) -> bool:
 router = APIRouter()
 
 
-@router.get("/")
+@router.get("/", summary="Health Check", description="Returns basic gateway status.")
 async def root():
     """
     Health check endpoint.
@@ -105,7 +105,7 @@ async def root():
     }
 
 
-@router.get("/health")
+@router.get("/health", summary="Detailed Health Check", description="Returns gateway status with timestamp and version.")
 async def health():
     """
     Detailed health check.
@@ -119,7 +119,7 @@ async def health():
         "version": APP_VERSION
     }
 
-@router.get("/v1/models", response_model=ModelList, dependencies=[Depends(verify_api_key)])
+@router.get("/v1/models", response_model=ModelList, dependencies=[Depends(verify_api_key)], summary="List Models", description="Returns all available models cached from Kiro API at startup.")
 async def get_models(request: Request):
     """
     Return list of available models.
@@ -157,7 +157,7 @@ async def get_models(request: Request):
     return ModelList(data=openai_models)
 
 
-@router.post("/v1/chat/completions", dependencies=[Depends(verify_api_key)])
+@router.post("/v1/chat/completions", dependencies=[Depends(verify_api_key)], summary="Chat Completions", description="OpenAI-compatible chat completions. Supports streaming, tool calling, vision, and extended thinking.")
 async def chat_completions(request: Request, request_data: ChatCompletionRequest):
     """
     Chat completions endpoint - compatible with OpenAI API.
