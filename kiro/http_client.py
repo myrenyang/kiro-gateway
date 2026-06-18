@@ -32,6 +32,7 @@ with connection pooling for better resource management.
 
 import asyncio
 import json
+import time
 from typing import Optional
 
 import httpx
@@ -228,11 +229,15 @@ class KiroHttpClient:
                     # Prevent CLOSE_WAIT connection leak (issue #38)
                     headers["Connection"] = "close"
                     req = client.build_request(method, url, **request_kwargs)
+                    _t0 = time.perf_counter()
                     logger.debug("Sending request to Kiro API...")
                     response = await client.send(req, stream=True)
+                    logger.info(f"[PERF] HTTP headers received in {((time.perf_counter() - _t0) * 1000):.0f}ms (status={response.status_code})")
                 else:
+                    _t0 = time.perf_counter()
                     logger.debug("Sending request to Kiro API...")
                     response = await client.request(method, url, **request_kwargs)
+                    logger.info(f"[PERF] HTTP response received in {((time.perf_counter() - _t0) * 1000):.0f}ms (status={response.status_code})")
                 
                 # Check status
                 if response.status_code == 200:
